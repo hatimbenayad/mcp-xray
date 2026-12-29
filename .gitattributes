@@ -1,0 +1,5 @@
+# Enforce LF line endings across platforms (prevents CRLF breaking #!/usr/bin/env node on POSIX)
+* text=auto eol=lf
+
+*.bat text eol=crlf
+*.cmd text eol=crlf
