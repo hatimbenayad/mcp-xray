@@ -1,6 +1,6 @@
 # mcp-xray
 
-[![CI](https://github.com/hatimbenayad/mcp-xray/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/hatimbenayad/mcp-xray/actions/workflows/ci.yml)
+[![CI](https://github.com/hatimbenayad/mcp-xray/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/hatimbenayad/mcp-xray/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%3E%3D20-3b82f6?style=flat-square)](https://nodejs.org)
 [![License: MIT](https://img.shields.io/badge/license-MIT-d4af37?style=flat-square)](./LICENSE)
 
@@ -24,6 +24,11 @@ Connecting just 3–5 MCP servers to a coding agent routinely burns **20,000–6
 ---
 
 ## Quick Start
+
+> **Install from source (until published to npm):**
+> ```bash
+> git clone https://github.com/hatimbenayad/mcp-xray.git && cd mcp-xray && npm ci && npm run build && npm link
+> ```
 
 ### 1. Audit your current MCP token bill
 
