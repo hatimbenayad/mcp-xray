@@ -1,0 +1,69 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/hatimbenayad/mcp-xray/develop/mcp-xray.schema.json",
+  "title": "mcp-xray Configuration",
+  "description": "Declarative per-server schema pruning, tool filtering, and response truncation rules for mcp-xray.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Optional JSON Schema reference."
+    },
+    "model": {
+      "type": "string",
+      "enum": ["o200k", "cl100k", "claude"],
+      "default": "o200k",
+      "description": "Local tokenizer model used for token counting and truncation budgets."
+    },
+    "defaults": {
+      "$ref": "#/definitions/ruleConfig",
+      "description": "Default pruning and truncation policy applied to all proxied servers."
+    },
+    "servers": {
+      "type": "object",
+      "description": "Per-server overrides keyed by server name (matched case-insensitively).",
+      "additionalProperties": {
+        "$ref": "#/definitions/ruleConfig"
+      }
+    }
+  },
+  "definitions": {
+    "ruleConfig": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "allow": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Tool allowlist supporting * and ? glob patterns."
+        },
+        "deny": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Tool denylist supporting * and ? glob patterns (takes precedence over allow)."
+        },
+        "pruneSchemas": {
+          "type": "boolean",
+          "description": "Deterministically minify inputSchema and tool descriptions on tools/list and server/discover."
+        },
+        "maxDescChars": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 160,
+          "description": "Maximum description length in characters after compaction."
+        },
+        "stripOptionalDescriptions": {
+          "type": "boolean",
+          "default": false,
+          "description": "Drop descriptions on optional self-explanatory primitive parameters (id, limit, offset, query, path, url, etc.)."
+        },
+        "maxResponseTokens": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Truncate oversized tools/call responses above this token budget."
+        }
+      }
+    }
+  }
+}

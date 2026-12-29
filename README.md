@@ -1,5 +1,9 @@
 # mcp-xray
 
+[![CI](https://github.com/hatimbenayad/mcp-xray/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/hatimbenayad/mcp-xray/actions/workflows/ci.yml)
+[![Node](https://img.shields.io/badge/node-%3E%3D20-3b82f6?style=flat-square)](https://nodejs.org)
+[![License: MIT](https://img.shields.io/badge/license-MIT-d4af37?style=flat-square)](./LICENSE)
+
 **MCP Token Spy & Schema Pruner** — inspect, benchmark, and cut Model Context Protocol token overhead by up to 80%.
 
 `mcp-xray` is a zero-config, 100% local-first CLI and transparent proxy that sits between any MCP coding agent (**Claude Code**, **Cursor**, **Codex**, **OpenCode**) and its `stdio` or **Streamable HTTP** MCP servers. It measures the exact token bill of `tools/list` definitions and `tools/call` responses in real time, prunes unused tools, strips bloated JSON Schema boilerplate deterministically, and trims oversized tool outputs — with **zero cloud APIs**, **zero telemetry**, and **zero changes to upstream MCP servers**.
