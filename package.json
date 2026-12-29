@@ -1,0 +1,69 @@
+{
+  "name": "mcp-xray",
+  "version": "0.1.0",
+  "description": "MCP Token Spy & Schema Pruner — inspect, benchmark, and cut Model Context Protocol token overhead by up to 80%.",
+  "author": "Hatim Benayad",
+  "license": "MIT",
+  "homepage": "https://github.com/hatimbenayad/mcp-xray#readme",
+  "bugs": {
+    "url": "https://github.com/hatimbenayad/mcp-xray/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "mcp-xray": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "mcp-xray.schema.json",
+    "README.md",
+    "SPEC.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "tokens",
+    "schema",
+    "pruner",
+    "proxy",
+    "cli",
+    "claude-code",
+    "cursor",
+    "codex",
+    "opencode"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hatimbenayad/mcp-xray.git"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "dev": "tsx src/cli.ts",
+    "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\"",
+    "prepublishOnly": "npm run clean && npm run typecheck && npm run build && npm test"
+  },
+  "dependencies": {
+    "commander": "^13.1.0",
+    "gpt-tokenizer": "^2.9.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  }
+}
