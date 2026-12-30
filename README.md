@@ -16,7 +16,7 @@ Connecting just 3–5 MCP servers to a coding agent routinely burns **20,000–6
 
 `mcp-xray` fixes this locally in milliseconds:
 
-- **Zero-Friction Drop-In:** Wrap any MCP command with `npx -y mcp-xray -- <cmd> [args...]`.
+- **Zero-Friction Drop-In:** Wrap any MCP command with `npx -y mcp-xray-cli -- <cmd> [args...]`.
 - **100% Local & Deterministic:** Local BPE tokenizers (`o200k`, `cl100k`, and calibrated local `claude`) and strict JSON-Schema-preserving pruning. Zero LLM calls.
 - **Protocol-Safe:** Strict newline-delimited JSON-RPC 2.0 over `stdio` (all diagnostics written strictly to `stderr` so `stdout` is never corrupted). Supports both the **`2026-07-28` stateless MCP spec** (`server/discover`, `_meta`) and backwards-compatible **`2025-11-25` / `2025-03-26`** stateful handshakes, plus **Streamable HTTP** (`application/json` & SSE `text/event-stream`).
 - **Live Observability (`mcp-xray top`):** Appends lightweight JSONL telemetry to `~/.mcp-xray/sessions/` so a separate terminal can watch live session token burn and savings without touching `stdio`.
@@ -36,16 +36,16 @@ Inspect an existing MCP config file (`.mcp.json`, `.cursor/mcp.json`, `claude_de
 
 ```bash
 # Audit an MCP config file
-npx -y mcp-xray audit .mcp.json
+npx -y mcp-xray-cli audit .mcp.json
 
 # Audit a single stdio MCP server directly
-npx -y mcp-xray audit -- npx -y @modelcontextprotocol/server-filesystem .
+npx -y mcp-xray-cli audit -- npx -y @modelcontextprotocol/server-filesystem .
 
 # Audit a Streamable HTTP MCP server
-npx -y mcp-xray audit --url https://mcp.example.com/mcp
+npx -y mcp-xray-cli audit --url https://mcp.example.com/mcp
 
 # Machine-readable JSON for CI budgets, with Claude token estimates
-npx -y mcp-xray audit .mcp.json --model claude --strip-optional-descriptions --json
+npx -y mcp-xray-cli audit .mcp.json --model claude --strip-optional-descriptions --json
 ```
 
 Example output:
@@ -72,7 +72,7 @@ Wrap any server in `.mcp.json`, `.cursor/mcp.json`, or `claude_desktop_config.js
       "command": "npx",
       "args": [
         "-y",
-        "mcp-xray",
+        "mcp-xray-cli",
         "--name", "github",
         "--prune-schemas",
         "--strip-optional-descriptions",

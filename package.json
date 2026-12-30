@@ -1,5 +1,5 @@
 {
-  "name": "mcp-xray",
+  "name": "mcp-xray-cli",
   "version": "0.1.0",
   "description": "MCP Token Spy & Schema Pruner — inspect, benchmark, and cut Model Context Protocol token overhead by up to 80%.",
   "author": "Hatim Benayad",
@@ -13,7 +13,8 @@
     "node": ">=20.0.0"
   },
   "bin": {
-    "mcp-xray": "./dist/cli.js"
+    "mcp-xray": "./dist/cli.js",
+    "mcp-xray-cli": "./dist/cli.js"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
